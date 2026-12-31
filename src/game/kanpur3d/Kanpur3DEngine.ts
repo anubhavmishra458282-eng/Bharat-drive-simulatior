@@ -1785,6 +1785,8 @@ export class Kanpur3DEngine {
         }
       });
       this.scene.add(mapRoot);
+      this.colliders = [];
+      this.handbrake = false;
       this.loading = false;
       this.loadingProgress = 100;
       this.loadingLabel = 'Ready (kanpur_map.glb)';
