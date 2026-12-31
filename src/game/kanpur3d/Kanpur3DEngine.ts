@@ -1456,7 +1456,25 @@ export class Kanpur3DEngine {
         fetch('/assets/kanpur3d/metadata/minimap_roads.json', { signal: this.abortCtrl.signal }),
       ]);
       if (!mRes.ok || !cRes.ok || !rRes.ok) {
-        throw new Error('Could not load generated Kanpur 3D metadata assets.');
+        console.warn('⚠️ kanpur3d metadata missing, loading /kanpur_map.glb directly...');
+        this.loadingLabel = 'Loading Kanpur 3D map (kanpur_map.glb)…';
+        this.emitHud();
+        const gltf = await new GLTFLoader().loadAsync('/kanpur_map.glb');
+        if (this.disposed) return;
+        const mapRoot = gltf.scene;
+        mapRoot.name = 'kanpur_map_direct_glb';
+        mapRoot.traverse((obj: any) => {
+          if (obj.isMesh) {
+            obj.receiveShadow = true;
+            obj.castShadow = true;
+          }
+        });
+        this.scene.add(mapRoot);
+        this.loading = false;
+        this.loadingProgress = 100;
+        this.loadingLabel = 'Ready';
+        this.emitHud();
+        return;
       }
       const manifest = (await mRes.json()) as Kanpur3DManifest;
       const colData = (await cRes.json()) as { colliders: Kanpur3DCollider[] };
@@ -1751,6 +1769,31 @@ export class Kanpur3DEngine {
    * Preserves legacy /assets/kanpur3d/ v2.0.0 corridor untouched when not requested.
    */
   public async loadCityFoundation(manifestUrl = '/assets/kanpur3d_city/metadata/manifest.json'): Promise<void> {
+    try {
+      this.loadingLabel = 'Loading custom kanpur_map.glb…';
+      this.emitHud();
+      const gltf = await new GLTFLoader().loadAsync('/kanpur_map.glb?v=' + Date.now());
+      if (this.disposed) return;
+      const prev = this.scene.getObjectByName('kanpur_map_direct_glb');
+      if (prev) this.scene.remove(prev);
+      const mapRoot = gltf.scene;
+      mapRoot.name = 'kanpur_map_direct_glb';
+      mapRoot.traverse((obj: any) => {
+        if (obj.isMesh) {
+          obj.receiveShadow = true;
+          obj.castShadow = true;
+        }
+      });
+      this.scene.add(mapRoot);
+      this.loading = false;
+      this.loadingProgress = 100;
+      this.loadingLabel = 'Ready (kanpur_map.glb)';
+      this.emitHud();
+      console.log('✅ Loaded /kanpur_map.glb directly in loadCityFoundation!');
+      return;
+    } catch (e) {
+      console.error('⚠️ Failed to load /kanpur_map.glb, falling back to city chunks:', e);
+    }
     try {
       this.loadingLabel = 'Loading Kanpur UTM 44N city foundation manifest…';
       this.emitHud();
