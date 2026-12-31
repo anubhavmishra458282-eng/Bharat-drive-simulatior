@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "1.2.0",
+  "cityVersion": "city-v1.1.0-stage-e1-bada-chauraha-0_0",
+  "title": "Kanpur Real City Foundation \u2014 Stage E1 Bada Chauraha (Chunk 0_0 Opt-In)",
+  "crs": "EPSG:32644",
+  "license": "ODbL 1.0 \u2014 \u00a9 OpenStreetMap contributors + Microsoft Global ML Building Footprints (2026-02-03)",
+  "chunkSizeM": 500,
+  "localOrigin": {
+    "name": "Bada Chauraha, Kanpur (OSM Node 7944298553)",
+    "lat": 26.4726897,
+    "lon": 80.3523972
+  },
+  "generatedAt": "2026-12-27T13:57:19.459Z",
+  "sourceRegisterRef": "data/sources/source_register.json",
+  "prototypeScope": "SINGLE_CHUNK_0_0_ONLY",
+  "optInOnly": true,
+  "incompleteZones": [
+    {
+      "id": "inner_roads_north_swaroop_motijheel",
+      "area": "Swaroop Nagar / Moti Jheel",
+      "status": "incomplete_fetch_failed",
+      "policy": "Render only verified arterial/central/park/water features; flag chunk dataCompleteness = 'partial_missing_inner_roads'."
+    },
+    {
+      "id": "inner_roads_east_cantt_jajmau_corridor",
+      "area": "Cantonment / Jajmau Corridor",
+      "status": "incomplete_fetch_failed",
+      "policy": "Render only verified arterial/central/landmark features; flag chunk dataCompleteness = 'partial_missing_inner_roads'."
+    },
+    {
+      "id": "outer_buildings_beyond_central_core",
+      "area": "Outside 26.453-26.486N, 80.326-80.373E",
+      "status": "not_yet_extracted",
+      "policy": "Do not fabricate building footprints outside the verified Central Core OSM extract."
+    }
+  ],
+  "metroUndergroundSpec": {
+    "corridor": "Kanpur Metro Orange Line (Corridor 1) Underground Section",
+    "authoritativeTunnelWays": [
+      1392878606,
+      1392878610
+    ],
+    "tunnelDepthCenterY": -11,
+    "floorY": -13.5,
+    "crownY": -8.5,
+    "stationBoxRangeY": {
+      "floorY": -15,
+      "roofY": -6
+    },
+    "stationOwnershipRule": {
+      "ruleId": "station_center_half_open_chunk_v1",
+      "formula": "ownerChunkId = `${Math.floor(centerLocalX / chunkSizeM)}_${Math.floor(centerLocalZ / chunkSizeM)}`",
+      "interval": "[cx * chunkSizeM, (cx + 1) * chunkSizeM) x [cz * chunkSizeM, (cz + 1) * chunkSizeM)",
+      "duplicationPolicy": "emit_full_geometry_only_in_owner_chunk",
+      "neighborPolicy": "overlapping_neighbors_store_metadata_reference_only_no_geometry"
+    },
+    "elevatedViaductsGenerated": 0,
+    "fabricatedEntrancesGenerated": 0
+  },
+  "undergroundStations": [
+    {
+      "id": "bada_chauraha",
+      "name": "Bada Chauraha Metro Station (Underground)",
+      "osmNodeId": 7944298553,
+      "ownerChunkId": "0_0",
+      "ownershipRuleId": "station_center_half_open_chunk_v1",
+      "centerLocalXZ": [
+        0,
+        0
+      ],
+      "dimensionsM": {
+        "lengthX": 28,
+        "heightY": 9,
+        "widthZ": 14
+      },
+      "rotationYRad": 0.55,
+      "rangeY": {
+        "minY": -15,
+        "maxY": -6
+      },
+      "strictlyBelowZero": true,
+      "worldBoundsM": {
+        "minX": -1100,
+        "maxX": 1130,
+        "minY": -15,
+        "maxY": -6,
+        "minZ": -720,
+        "maxZ": 625
+      },
+      "allOverlappingChunkIds": [
+        "-1_-1",
+        "-1_0",
+        "0_-1",
+        "0_0"
+      ],
+      "overlappingNeighborChunkIds": [
+        "-1_-1",
+        "-1_0",
+        "0_-1"
+      ],
+      "geometryEmittedIn": "0_0",
+      "duplicationPolicy": "emit_full_geometry_only_in_owner_chunk"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "0_0",
+      "cx": 0,
+      "cz": 0,
+      "originX": 0,
+      "originZ": 0,
+      "centerX": 250,
+      "centerZ": 250,
+      "boundsLocalM": {
+        "minX": -1100,
+        "maxX": 1130,
+        "minZ": -720,
+        "maxZ": 625
+      },
+      "glbUrl": "/assets/kanpur3d_city/chunks/0_0.glb",
+      "lodUrl": "/assets/kanpur3d_city/lod/0_0_lod.glb",
+      "colliderUrl": "/assets/kanpur3d_city/colliders/0_0.json",
+      "byteSizes": {
+        "glb": 3694892,
+        "lod": 875656
+      },
+      "triangleCount": {
+        "full": 34630,
+        "lod": 8084
+      },
+      "dataCompleteness": "stage_e1_osm_roads_plus_ms_ml_footprints_estimated_heights",
+      "sourceDatasets": [
+        "kanpur_arterial_roads",
+        "kanpur_central_roads_buildings",
+        "inner_roads_northwest_rawatpur_kakadeo",
+        "inner_roads_south_govind_kidwai_saket",
+        "bada_chauraha_0_0_osm (Overpass 2026-12-27)",
+        "bada_chauraha_0_0_ms_buildings (Microsoft Global ML 2026-02-03)"
+      ],
+      "containsUndergroundMetro": true,
+      "ownedUndergroundStations": [
+        "bada_chauraha"
+      ],
+      "referencedNeighborUndergroundStations": [],
+      "roadSegmentsClipped": 52,
+      "roadSpilloverRibbonWays": 0,
+      "roadClassesPresent": {
+        "tertiary": 1,
+        "secondary": 3,
+        "residential": 33,
+        "service": 12,
+        "living_street": 1,
+        "unclassified": 2
+      },
+      "roadWidthSources": {
+        "osm_width": 0,
+        "estimated_by_class": 52
+      },
+      "buildingCount": 207,
+      "buildingStyleCounts": {
+        "residential_sage": 22,
+        "market_ochre": 61,
+        "shop_cream": 69,
+        "commercial_slate": 41,
+        "institutional_brick": 13
+      },
+      "buildingHeightSources": {
+        "osm_height": 0,
+        "osm_levels_derived": 0,
+        "estimated_heritage_proportion": 1,
+        "estimated_by_footprint_and_frontage": 206
+      },
+      "dedupedChristChurchMsFootprints": 1,
+      "skippedRoadOverlapBuildings": 17,
+      "clippedEdgeBuildingsCount": 23,
+      "straddlingNeighborBuildingsCount": 1,
+      "crossingsCount": 10,
+      "propCounts": {
+        "streetlights": 31,
+        "trafficSignals": 7,
+        "trees": 31,
+        "utilityPoles": 2,
+        "drainCovers": 29
+      },
+      "landmarksInside": [
+        "bada_chauraha",
+        "christ_church"
+      ],
+      "seamEdgeVerticesCount": 27,
+      "seamHash": "740f8faa176b04ac",
+      "hasEstimatedAttributes": true,
+      "geometryFixesApplied": [
+        "uv_preservation",
+        "sutherland_hodgman_road_ribbon_clip",
+        "single_owner_underground_station_box",
+        "stage_e1_gothic_christ_church",
+        "stage_e1_ms_ml_real_building_footprints",
+        "stage_e1_mall_road_dual_carriageway_median_sidewalks"
+      ]
+    }
+  ],
+  "landmarksIndex": [
+    {
+      "id": "bada_chauraha",
+      "name": "Bada Chauraha",
+      "zone": "C1 Central",
+      "status": "verified_osm",
+      "osmType": "node",
+      "osmId": 7944298553,
+      "lat": 26.4726897,
+      "lon": 80.3523972,
+      "utmEastingM": 435450.16,
+      "utmNorthingM": 2928195.57,
+      "localX": 0,
+      "localZ": 0,
+      "chunkId": "0_0",
+      "metroType": "underground",
+      "elevatedViaduct": false,
+      "hasDetailedModel": false
+    },
+    {
+      "id": "christ_church",
+      "name": "Christ Church",
+      "zone": "C1 Central",
+      "status": "verified_osm",
+      "osmType": "way",
+      "osmId": 836429244,
+      "lat": 26.4714614,
+      "lon": 80.3534772,
+      "utmEastingM": 435557.13,
+      "utmNorthingM": 2928058.99,
+      "localX": 106.97,
+      "localZ": 136.58,
+      "chunkId": "0_0",
+      "metroType": null,
+      "elevatedViaduct": null,
+      "hasDetailedModel": true
+    }
+  ]
+}

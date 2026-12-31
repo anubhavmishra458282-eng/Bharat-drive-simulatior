@@ -1,0 +1,2978 @@
+{
+  "generatedAt": "2026-12-27T13:57:19.460Z",
+  "stage": "Phase 3 — Stage E1",
+  "chunkId": "0_0",
+  "boundsLocalM": {
+    "minX": 0,
+    "maxX": 500,
+    "minZ": 0,
+    "maxZ": 500
+  },
+  "filesWritten": {
+    "glb": {
+      "path": "public/assets/kanpur3d_city/chunks/0_0.glb",
+      "bytes": 3694892
+    },
+    "lod": {
+      "path": "public/assets/kanpur3d_city/lod/0_0_lod.glb",
+      "bytes": 875656
+    },
+    "colliders": {
+      "path": "public/assets/kanpur3d_city/colliders/0_0.json",
+      "count": 207
+    },
+    "manifest": {
+      "path": "public/assets/kanpur3d_city/metadata/manifest.json"
+    }
+  },
+  "triangles": {
+    "full": 34630,
+    "lod": 8084
+  },
+  "meshCount": 28,
+  "meshDiagnostics": {
+    "terrain_0_0": {
+      "vertexCount": 121,
+      "triangleCount": 200,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0,
+        "maxY": 0,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "park_grass_0_0": {
+      "vertexCount": 30,
+      "triangleCount": 16,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 353.2203,
+        "minY": 0.014,
+        "maxY": 0.19,
+        "minZ": 29.1738,
+        "maxZ": 182.8954
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 11.3104,
+        "minV": 0,
+        "maxV": 32.7949
+      }
+    },
+    "sidewalks_0_0": {
+      "vertexCount": 260,
+      "triangleCount": 130,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0.12,
+        "maxY": 0.14,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 430.9635
+      }
+    },
+    "curbs_0_0": {
+      "vertexCount": 828,
+      "triangleCount": 276,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0,
+        "maxY": 0.19,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 540.029,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "roads_main_0_0": {
+      "vertexCount": 196,
+      "triangleCount": 98,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0.035,
+        "maxY": 0.04,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 162.0973
+      }
+    },
+    "roads_local_0_0": {
+      "vertexCount": 964,
+      "triangleCount": 482,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0.022,
+        "maxY": 0.028,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 56.5329
+      }
+    },
+    "road_markings_yellow_0_0": {
+      "vertexCount": 356,
+      "triangleCount": 178,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0.061,
+        "maxY": 0.062,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 323.2667
+      }
+    },
+    "road_markings_white_0_0": {
+      "vertexCount": 1066,
+      "triangleCount": 534,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0.061,
+        "maxY": 0.063,
+        "minZ": 0,
+        "maxZ": 144.188
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 324.1583
+      }
+    },
+    "buildings_shop_cream_0_0": {
+      "vertexCount": 7884,
+      "triangleCount": 2628,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0,
+        "maxY": 16.6,
+        "minZ": 10.2499,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 10.7453,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "buildings_market_ochre_0_0": {
+      "vertexCount": 7344,
+      "triangleCount": 2448,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0,
+        "maxY": 13.35,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 15.981,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "buildings_commercial_slate_0_0": {
+      "vertexCount": 12636,
+      "triangleCount": 4212,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 475.0442,
+        "minY": 0,
+        "maxY": 20.03,
+        "minZ": 26.2146,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 35.0387,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "buildings_residential_sage_0_0": {
+      "vertexCount": 2286,
+      "triangleCount": 762,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 497.4171,
+        "minY": 0,
+        "maxY": 13.2,
+        "minZ": 0.1641,
+        "maxZ": 485.7926
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 8.1025,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "buildings_institutional_brick_0_0": {
+      "vertexCount": 4626,
+      "triangleCount": 1542,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 0,
+        "maxY": 16.63,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 33.2937,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "buildings_roofs_0_0": {
+      "vertexCount": 28188,
+      "triangleCount": 9396,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 0,
+        "maxX": 500,
+        "minY": 3.85,
+        "maxY": 20.19,
+        "minZ": 0,
+        "maxZ": 500
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 50,
+        "minV": 0,
+        "maxV": 50
+      }
+    },
+    "buildings_awnings_0_0": {
+      "vertexCount": 2628,
+      "triangleCount": 876,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 7.6212,
+        "maxX": 498.4259,
+        "minY": 3.0692,
+        "maxY": 3.4308,
+        "minZ": 10.5118,
+        "maxZ": 489.0473
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "christ_church_brick_0_0": {
+      "vertexCount": 1416,
+      "triangleCount": 472,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 80.9582,
+        "maxX": 134.3789,
+        "minY": 0,
+        "maxY": 22,
+        "minZ": 120.8957,
+        "maxZ": 151.4185
+      },
+      "uvBounds": {
+        "minU": -8.522,
+        "maxU": 8.522,
+        "minV": -41.1669,
+        "maxV": 6.05
+      }
+    },
+    "christ_church_stone_0_0": {
+      "vertexCount": 4068,
+      "triangleCount": 1356,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 80.7076,
+        "maxX": 134.7253,
+        "minY": 0,
+        "maxY": 23,
+        "minZ": 120.6206,
+        "maxZ": 151.6937
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 13.1541,
+        "minV": 0,
+        "maxV": 4.711
+      }
+    },
+    "christ_church_slate_0_0": {
+      "vertexCount": 132,
+      "triangleCount": 44,
+      "attributes": [
+        "position",
+        "uv",
+        "normal"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 80.4532,
+        "maxX": 137.6586,
+        "minY": 5.6,
+        "maxY": 29.8,
+        "minZ": 120.6027,
+        "maxZ": 151.7116
+      },
+      "uvBounds": {
+        "minU": -9.472,
+        "maxU": 9.472,
+        "minV": -42.6469,
+        "maxV": 6.2
+      }
+    },
+    "christ_church_glass_0_0": {
+      "vertexCount": 624,
+      "triangleCount": 208,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 88.3013,
+        "maxX": 127.9496,
+        "minY": 3.55,
+        "maxY": 14.25,
+        "minZ": 122.7234,
+        "maxZ": 149.5908
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "christ_church_wood_0_0": {
+      "vertexCount": 180,
+      "triangleCount": 60,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 81.145,
+        "maxX": 92.2313,
+        "minY": 0.65,
+        "maxY": 19,
+        "minZ": 126.1374,
+        "maxZ": 134.3423
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 0.705,
+        "minV": 0,
+        "maxV": 0.96
+      }
+    },
+    "street_metal_0_0": {
+      "vertexCount": 9588,
+      "triangleCount": 3196,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 12.1078,
+        "maxX": 487.7699,
+        "minY": 0,
+        "maxY": 31.65,
+        "minZ": -0.3258,
+        "maxZ": 450.7556
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 4.2,
+        "minV": 0,
+        "maxV": 4.2
+      }
+    },
+    "lamp_glow_0_0": {
+      "vertexCount": 1260,
+      "triangleCount": 420,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 12.7183,
+        "maxX": 487.6924,
+        "minY": 8.39,
+        "maxY": 8.45,
+        "minZ": 3.8809,
+        "maxZ": 144.3028
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 0.56,
+        "minV": 0,
+        "maxV": 0.56
+      }
+    },
+    "signal_red_0_0": {
+      "vertexCount": 504,
+      "triangleCount": 168,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 15.2508,
+        "maxX": 263.134,
+        "minY": 4.57,
+        "maxY": 5.71,
+        "minZ": 7.9884,
+        "maxZ": 100.5567
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 0.24,
+        "minV": 0,
+        "maxV": 0.24
+      }
+    },
+    "signal_amber_0_0": {
+      "vertexCount": 504,
+      "triangleCount": 168,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 15.2508,
+        "maxX": 263.134,
+        "minY": 4.23,
+        "maxY": 5.37,
+        "minZ": 7.9884,
+        "maxZ": 100.5567
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 0.24,
+        "minV": 0,
+        "maxV": 0.24
+      }
+    },
+    "signal_green_0_0": {
+      "vertexCount": 504,
+      "triangleCount": 168,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 15.2508,
+        "maxX": 263.134,
+        "minY": 3.89,
+        "maxY": 5.03,
+        "minZ": 7.9884,
+        "maxZ": 100.5567
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 0.24,
+        "minV": 0,
+        "maxV": 0.24
+      }
+    },
+    "trees_trunk_0_0": {
+      "vertexCount": 1860,
+      "triangleCount": 620,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 10.1151,
+        "maxX": 486.8128,
+        "minY": 0,
+        "maxY": 4.4339,
+        "minZ": 15.7706,
+        "maxZ": 164.2505
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "trees_canopy_0_0": {
+      "vertexCount": 11160,
+      "triangleCount": 3720,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": 8.427,
+        "maxX": 488.5984,
+        "minY": 1.9538,
+        "maxY": 8.3467,
+        "minZ": 13.9046,
+        "maxZ": 166.1828
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1.0881,
+        "minV": 0,
+        "maxV": 1
+      }
+    },
+    "metro_underground_0_0": {
+      "vertexCount": 288,
+      "triangleCount": 252,
+      "attributes": [
+        "position",
+        "normal",
+        "uv"
+      ],
+      "hasUV": true,
+      "nonFinitePos": 0,
+      "nonFiniteUv": 0,
+      "boundsLocalM": {
+        "minX": -15.5942,
+        "maxX": 501.235,
+        "minY": -15,
+        "maxY": -6,
+        "minZ": -13.2853,
+        "maxZ": 149.7282
+      },
+      "uvBounds": {
+        "minU": 0,
+        "maxU": 1,
+        "minV": 0,
+        "maxV": 1
+      }
+    }
+  },
+  "ribbonClipStats": {
+    "main": {
+      "sourceQuads": 134,
+      "keptPolygons": 49,
+      "clippedPolygons": 8,
+      "culledQuads": 85
+    },
+    "local": {
+      "sourceQuads": 355,
+      "keptPolygons": 241,
+      "clippedPolygons": 30,
+      "culledQuads": 114
+    },
+    "spilloverWaysContributingPolygons": []
+  },
+  "buildingStyleCounts": {
+    "residential_sage": 22,
+    "market_ochre": 61,
+    "shop_cream": 69,
+    "commercial_slate": 41,
+    "institutional_brick": 13
+  },
+  "buildingHeightSources": {
+    "osm_height": 0,
+    "osm_levels_derived": 0,
+    "estimated_heritage_proportion": 1,
+    "estimated_by_footprint_and_frontage": 206
+  },
+  "christChurchMeta": {
+    "centerLocalXZ": [
+      107.05,
+      136.16
+    ],
+    "naveLenM": 42.05,
+    "naveWidM": 17.04,
+    "estimatedNaveWallHeightM": 10.2,
+    "estimatedRidgeHeightM": 16.4,
+    "estimatedBellTowerHeightM": 20.4,
+    "estimatedSpireTopHeightM": 29.8,
+    "heightSource": "estimated_heritage_proportion_no_osm_height_tag"
+  },
+  "dedupedChristChurchMsFootprints": 1,
+  "skippedRoadOverlapBuildings": [
+    {
+      "id": "ms_8",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        130.09,
+        475.55
+      ]
+    },
+    {
+      "id": "ms_27",
+      "reason": "invades_The Mall Road_carriageway_d_0.0m",
+      "centroidLocalXZ": [
+        163.74,
+        38.08
+      ]
+    },
+    {
+      "id": "ms_79",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        32.3,
+        343.68
+      ]
+    },
+    {
+      "id": "ms_96",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        308.74,
+        85.62
+      ]
+    },
+    {
+      "id": "ms_106",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        480.67,
+        380.96
+      ]
+    },
+    {
+      "id": "ms_111",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        110.07,
+        489.04
+      ]
+    },
+    {
+      "id": "ms_122",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        394.03,
+        455.1
+      ]
+    },
+    {
+      "id": "ms_130",
+      "reason": "invades_The Mall Road_carriageway_d_3.5m",
+      "centroidLocalXZ": [
+        206.15,
+        56.45
+      ]
+    },
+    {
+      "id": "ms_145",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        151.98,
+        453.42
+      ]
+    },
+    {
+      "id": "ms_158",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        462.08,
+        419.31
+      ]
+    },
+    {
+      "id": "ms_185",
+      "reason": "invades_The Mall Road_carriageway_d_0.0m",
+      "centroidLocalXZ": [
+        295.66,
+        62.55
+      ]
+    },
+    {
+      "id": "ms_192",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        73.38,
+        220.1
+      ]
+    },
+    {
+      "id": "ms_213",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        144.13,
+        372.79
+      ]
+    },
+    {
+      "id": "ms_224",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        442.47,
+        378.04
+      ]
+    },
+    {
+      "id": "ms_229",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        442.22,
+        457.76
+      ]
+    },
+    {
+      "id": "ms_285",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        456.74,
+        3.56
+      ]
+    },
+    {
+      "id": "ms_286",
+      "reason": "centroid_inside_road_asphalt",
+      "centroidLocalXZ": [
+        46.55,
+        416.3
+      ]
+    }
+  ],
+  "propCounts": {
+    "streetlights": 31,
+    "trafficSignals": 7,
+    "trees": 31,
+    "utilityPoles": 2,
+    "drainCovers": 29
+  },
+  "crossingsCount": 10,
+  "undergroundMetroBoundsY": {
+    "minY": -15,
+    "maxY": -6,
+    "strictlyBelowZero": true
+  },
+  "roadsInChunk": [
+    {
+      "osmWayId": 43961463,
+      "highwayClass": "tertiary",
+      "name": null,
+      "widthM": 8.5,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            156.99049218665823,
+            500
+          ],
+          [
+            181.1624285283615,
+            421.8583884923719
+          ],
+          [
+            186.86642731702887,
+            403.578750139568
+          ],
+          [
+            191.05987684067804,
+            394.29614490130916
+          ],
+          [
+            198.45881950471085,
+            377.9300521542318
+          ],
+          [
+            198.9710284008179,
+            377.16839468013495
+          ],
+          [
+            200.54143004777143,
+            370.14315057871863
+          ],
+          [
+            200.85261933133006,
+            361.7714107311331
+          ],
+          [
+            199.95839936163975,
+            353.2496314723976
+          ],
+          [
+            197.19948144751834,
+            342.86882831482217
+          ],
+          [
+            193.3573008599924,
+            335.8053225679323
+          ],
+          [
+            184.72995929629542,
+            324.8523240489885
+          ],
+          [
+            158.5305087773595,
+            297.6514285816811
+          ],
+          [
+            145.4348362396704,
+            285.23609028337523
+          ],
+          [
+            87.15550770953996,
+            232.74275001045316
+          ],
+          [
+            37.65576186723774,
+            202.58893268089741
+          ],
+          [
+            15.332008665660396,
+            191.7108243657276
+          ],
+          [
+            0,
+            186.00841365753544
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 950296500,
+      "highwayClass": "secondary",
+      "name": "The Mall Road",
+      "widthM": 8.4,
+      "widthSource": "estimated_dual_carriageway_mall_road",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            20.979636979122347,
+            0
+          ],
+          [
+            67.70017145067686,
+            16.35655498644337
+          ],
+          [
+            88.1867581041879,
+            23.825065111741424
+          ],
+          [
+            180.65611400082707,
+            56.3766132928431
+          ],
+          [
+            247.7118089281721,
+            76.11815938586369
+          ],
+          [
+            294.3737844013376,
+            85.76670930441469
+          ],
+          [
+            302.7387033198029,
+            87.41465195920318
+          ],
+          [
+            313.38675640005386,
+            88.97435484360904
+          ],
+          [
+            354.10340904054465,
+            97.51852091774344
+          ],
+          [
+            396.4701153921196,
+            107.00118585722521
+          ],
+          [
+            440.2408510084497,
+            116.78978146612644
+          ],
+          [
+            471.5408716229722,
+            124.72157922806218
+          ],
+          [
+            487.8383079271298,
+            128.7903685644269
+          ],
+          [
+            500,
+            133.89172512981085
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 950296502,
+      "highwayClass": "secondary",
+      "name": "The Mall Road",
+      "widthM": 8.4,
+      "widthSource": "estimated_dual_carriageway_mall_road",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            250.7119855225319,
+            92.04914231738076
+          ],
+          [
+            243.65452278463636,
+            90.07545443158597
+          ],
+          [
+            240.06214104418177,
+            88.86123559251428
+          ],
+          [
+            227.6391408732161,
+            85.44290142133832
+          ],
+          [
+            202.54685678955866,
+            78.02901772037148
+          ],
+          [
+            161.70176807133248,
+            65.31921854661778
+          ],
+          [
+            64.01591700245626,
+            29.440687695052475
+          ],
+          [
+            53.0812838380225,
+            25.420503894332796
+          ],
+          [
+            0,
+            5.445190645152248
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 1148003018,
+      "highwayClass": "secondary",
+      "name": "The Mall Road",
+      "widthM": 8.4,
+      "widthSource": "estimated_dual_carriageway_mall_road",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            500,
+            145.09558250102944
+          ],
+          [
+            498.97384920774493,
+            144.50721801631153
+          ],
+          [
+            483.9142891741358,
+            138.07441376522183
+          ],
+          [
+            474.8382223894587,
+            135.10501468367875
+          ],
+          [
+            460.41606857068837,
+            130.77977107698098
+          ],
+          [
+            435.8150914555881,
+            124.74220663728192
+          ],
+          [
+            430.8557570221601,
+            123.78702026419342
+          ],
+          [
+            328.21615195379127,
+            107.48990558786318
+          ],
+          [
+            291.8184123391984,
+            100.38502313615754
+          ],
+          [
+            260.0011886029388,
+            94.2444659662433
+          ],
+          [
+            250.7119855225319,
+            92.04914231738076
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 414455926,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            198.45881950471085,
+            377.9300521542318
+          ],
+          [
+            229.06797803734662,
+            384.58524078922346
+          ],
+          [
+            236.28714822925394,
+            386.1499391491525
+          ],
+          [
+            244.0262893041363,
+            389.37861246895045
+          ],
+          [
+            306.22546424681786,
+            423.79300148040056
+          ],
+          [
+            326.41030528309057,
+            435.93357882183045
+          ],
+          [
+            374.9180426633684,
+            463.4452248867601
+          ],
+          [
+            406.6867131180479,
+            481.4695502198301
+          ],
+          [
+            441.4512938451084,
+            500
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 414477303,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            236.28714822925394,
+            386.1499391491525
+          ],
+          [
+            241.3380923549994,
+            364.8986866553314
+          ],
+          [
+            242.97120597655885,
+            355.3041678480804
+          ],
+          [
+            243.68023485853337,
+            351.0767721896991
+          ],
+          [
+            246.40299092809437,
+            342.8500446989201
+          ],
+          [
+            250.579740434594,
+            334.8964326395653
+          ],
+          [
+            255.30011259170715,
+            327.8648383561522
+          ],
+          [
+            264.7007891567773,
+            317.8108820999041
+          ],
+          [
+            277.06470149732195,
+            305.2354270629585
+          ],
+          [
+            302.18978415598394,
+            280.3633694164455
+          ],
+          [
+            313.47500161483185,
+            270.18591903103516
+          ],
+          [
+            318.16130557487486,
+            267.94995139725506
+          ],
+          [
+            323.50879900320433,
+            267.0463920990005
+          ],
+          [
+            328.320661357895,
+            267.60215078806505
+          ],
+          [
+            351.1392249131459,
+            277.28599621355534
+          ],
+          [
+            354.8670594067662,
+            279.3315453324467
+          ],
+          [
+            415.79583696840564,
+            312.587165617384
+          ],
+          [
+            484.453355769685,
+            351.219665708486
+          ],
+          [
+            493.38138880277984,
+            355.9161365600303
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 414477307,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            406.6867131180479,
+            481.4695502198301
+          ],
+          [
+            392.81856148166116,
+            495.8318750485778
+          ],
+          [
+            387.8979173535391,
+            500
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 414477313,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            440.2408510084497,
+            116.78978146612644
+          ],
+          [
+            435.8150914555881,
+            124.74220663728192
+          ],
+          [
+            376.8510222641635,
+            230.76355663733557
+          ],
+          [
+            351.1392249131459,
+            277.28599621355534
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 668399267,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            180.65611400082707,
+            56.3766132928431
+          ],
+          [
+            198.34546787530417,
+            11.519876157399267
+          ],
+          [
+            203.3380338285189,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 671202042,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            181.1624285283615,
+            421.8583884923719
+          ],
+          [
+            154.1572141512297,
+            449.82199157075956
+          ],
+          [
+            137.47061906888848,
+            471.5463628526777
+          ],
+          [
+            125.12049969518557,
+            481.3195807179436
+          ],
+          [
+            119.08838409633609,
+            485.5312804663554
+          ],
+          [
+            108.48461461765692,
+            492.94304339494556
+          ],
+          [
+            92.09260672919991,
+            500
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 671204308,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            72.26057859265711,
+            3.4761954215355217
+          ],
+          [
+            62.75849644231244,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 671204309,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            67.70017145067686,
+            16.35655498644337
+          ],
+          [
+            72.26057859265711,
+            3.4761954215355217
+          ],
+          [
+            73.49223631953916,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 671938901,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            245.05237252713414,
+            111.45876490883529
+          ],
+          [
+            291.7700923362281,
+            119.9557174006477
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 671938902,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            291.8184123391984,
+            100.38502313615754
+          ],
+          [
+            291.0097248434904,
+            108.58813401637599
+          ],
+          [
+            291.1362439993536,
+            113.17414934234694
+          ],
+          [
+            291.7700923362281,
+            119.9557174006477
+          ],
+          [
+            295.8473703225027,
+            131.81619570218027
+          ],
+          [
+            298.07405095524155,
+            140.9981240965426
+          ],
+          [
+            299.7563855360495,
+            153.37822769396007
+          ],
+          [
+            300.8785483793472,
+            168.13681816356257
+          ],
+          [
+            300.10418105579447,
+            177.44768075738102
+          ],
+          [
+            299.6013643651386,
+            184.29000215651467
+          ],
+          [
+            299.0367701428477,
+            189.53709882404655
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 671938903,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            250.7119855225319,
+            92.04914231738076
+          ],
+          [
+            247.882208858151,
+            101.74841618165374
+          ],
+          [
+            245.05237252713414,
+            111.45876490883529
+          ],
+          [
+            238.62584555201465,
+            132.72526958025992
+          ],
+          [
+            236.1815581145347,
+            141.08630412025377
+          ],
+          [
+            234.5453728447901,
+            147.32484142528847
+          ],
+          [
+            233.54508840152994,
+            155.95894354116172
+          ],
+          [
+            233.42070751835126,
+            158.89340599486604
+          ],
+          [
+            232.24937566468725,
+            177.77176359575242
+          ],
+          [
+            231.80528887896799,
+            186.80738631030545
+          ],
+          [
+            230.27795438386966,
+            199.16031041601673
+          ],
+          [
+            228.2156300796196,
+            210.85707620950416
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 950292071,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            88.1867581041879,
+            23.825065111741424
+          ],
+          [
+            97.32907941309968,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 950910284,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            46.04157190391561,
+            362.45497569674626
+          ],
+          [
+            30.596269783796743,
+            349.4739007540047
+          ],
+          [
+            13.953441336168908,
+            336.76366943959147
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 950910285,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            100.75790655304445,
+            328.69438836630434
+          ],
+          [
+            80.80797518597683,
+            307.58322774618864
+          ],
+          [
+            77.61104168748716,
+            305.030782754533
+          ],
+          [
+            76.010206736275,
+            304.2252695634961
+          ],
+          [
+            73.3401209389558,
+            303.94601380778477
+          ],
+          [
+            71.73460444563534,
+            304.0708437929861
+          ],
+          [
+            70.12373700080207,
+            305.25892354454845
+          ],
+          [
+            52.51824805000797,
+            323.39000308327377
+          ],
+          [
+            30.596269783796743,
+            349.4739007540047
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 950910286,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            16.07672958576586,
+            402.0662125181407
+          ],
+          [
+            35.536547998315655,
+            376.00316867092624
+          ],
+          [
+            38.236245471576694,
+            372.38389916392043
+          ],
+          [
+            43.089623800478876,
+            364.69957751920447
+          ],
+          [
+            44.43136393727036,
+            363.5101460875012
+          ],
+          [
+            46.04157190391561,
+            362.45497569674626
+          ],
+          [
+            48.316293100244366,
+            362.06769845215604
+          ],
+          [
+            60.6255548982881,
+            360.40183484042063
+          ],
+          [
+            64.09644021390704,
+            360.020575331524
+          ],
+          [
+            67.31150062399684,
+            358.9734793808311
+          ],
+          [
+            70.26282994251233,
+            356.85070279147476
+          ],
+          [
+            72.49584649992175,
+            354.84614458633587
+          ],
+          [
+            89.59870633343235,
+            339.53683824604377
+          ],
+          [
+            100.75790655304445,
+            328.69438836630434
+          ],
+          [
+            111.48640258109663,
+            318.25956754013896
+          ],
+          [
+            145.4348362396704,
+            285.23609028337523
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 950910287,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            0,
+            391.30380267179623
+          ],
+          [
+            4.1778809243114665,
+            393.4889858737588
+          ],
+          [
+            16.07672958576586,
+            402.0662125181407
+          ],
+          [
+            26.28709960228298,
+            409.4276626156643
+          ],
+          [
+            34.53376829467015,
+            416.7792168157175
+          ],
+          [
+            43.03466709161876,
+            423.1352233295329
+          ],
+          [
+            63.57203442155151,
+            438.4678259594366
+          ],
+          [
+            85.95527911966201,
+            453.4663312486373
+          ],
+          [
+            91.27278118534014,
+            458.54364694142714
+          ],
+          [
+            96.8477872707299,
+            463.95452953176573
+          ],
+          [
+            119.08838409633609,
+            485.5312804663554
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 952175107,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            60.07621308226919,
+            500
+          ],
+          [
+            58.40601948479889,
+            498.3618973772973
+          ],
+          [
+            21.151093185064383,
+            463.3298687902279
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 952191869,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            72.49584649992175,
+            354.84614458633587
+          ],
+          [
+            85.01894918928156,
+            366.1510955640115
+          ],
+          [
+            99.67562332330272,
+            379.3718034233898
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 952191870,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            85.01894918928156,
+            366.1510955640115
+          ],
+          [
+            63.99865508615039,
+            393.313938297797
+          ],
+          [
+            62.432376402721275,
+            395.54336684942245
+          ],
+          [
+            43.03466709161876,
+            423.1352233295329
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 952191871,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            35.536547998315655,
+            376.00316867092624
+          ],
+          [
+            62.432376402721275,
+            395.54336684942245
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 952191872,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            96.8477872707299,
+            463.95452953176573
+          ],
+          [
+            114.7418124472606,
+            438.0274781989865
+          ],
+          [
+            125.05885398288956,
+            424.1903062639758
+          ],
+          [
+            127.52548252878478,
+            419.34043307136744
+          ],
+          [
+            126.73137670458527,
+            414.70675673522055
+          ],
+          [
+            124.66141301288735,
+            410.055589384865
+          ],
+          [
+            123.97873939503916,
+            407.0506154401228
+          ],
+          [
+            124.22081380244344,
+            404.50439900904894
+          ],
+          [
+            125.63616945571266,
+            400.5685313711874
+          ],
+          [
+            153.07184634311125,
+            362.3177345953882
+          ],
+          [
+            172.53643592831213,
+            333.25297262426466
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 952191873,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            0,
+            296.86321646291026
+          ],
+          [
+            20.688083432498388,
+            311.81058069039136
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 952191874,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            0,
+            220.05500132781825
+          ],
+          [
+            26.977102663833648,
+            230.8449104768224
+          ],
+          [
+            34.716043448774144,
+            234.08478934783489
+          ],
+          [
+            69.91755133616971,
+            253.13516473583877
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335709,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            314.21849958982784,
+            360.4795315521769
+          ],
+          [
+            331.45624631864484,
+            336.09951000101864
+          ],
+          [
+            339.1861826524255,
+            325.25074500311166
+          ],
+          [
+            343.4546895134263,
+            316.8766837413423
+          ],
+          [
+            345.8882804380264,
+            310.64213055046275
+          ],
+          [
+            348.88017543632304,
+            300.4120125309564
+          ],
+          [
+            351.875340120052,
+            289.5284382752143
+          ],
+          [
+            354.8670594067662,
+            279.3315453324467
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335710,
+      "highwayClass": "living_street",
+      "name": null,
+      "widthM": 4.5,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            197.19948144751834,
+            342.86882831482217
+          ],
+          [
+            242.97120597655885,
+            355.3041678480804
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335711,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            374.9180426633684,
+            463.4452248867601
+          ],
+          [
+            380.97548837185604,
+            458.13703044038266
+          ],
+          [
+            383.273312541889,
+            457.11848917230964
+          ],
+          [
+            385.13154111034237,
+            456.2971103922464
+          ],
+          [
+            389.28093749063555,
+            455.78625071654096
+          ],
+          [
+            392.61493081075605,
+            456.86622091801837
+          ],
+          [
+            408.6103217021446,
+            465.596495046746
+          ],
+          [
+            420.2191687953309,
+            470.4393438594416
+          ],
+          [
+            426.366174318071,
+            471.13465530378744
+          ],
+          [
+            432.5231563535053,
+            469.8363713747822
+          ],
+          [
+            436.67455704294844,
+            466.9331355462782
+          ],
+          [
+            440.4471740103909,
+            462.034360895399
+          ],
+          [
+            468.6581100076437,
+            408.1256228182465
+          ],
+          [
+            469.61144921393134,
+            404.86303242109716
+          ],
+          [
+            470.43348820199026,
+            399.9494924559258
+          ],
+          [
+            468.8465765416622,
+            396.3529996694997
+          ],
+          [
+            466.9945137045579,
+            393.9513659449294
+          ],
+          [
+            434.1890842264402,
+            375.96629998553544
+          ],
+          [
+            420.339071155875,
+            368.80847924621776
+          ],
+          [
+            378.48094647732796,
+            347.167244550772
+          ],
+          [
+            374.7226849772851,
+            345.221232813783
+          ],
+          [
+            339.1861826524255,
+            325.25074500311166
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335712,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            223.44972509249422,
+            500
+          ],
+          [
+            205.60120707005262,
+            454.333538887091
+          ],
+          [
+            202.97914402384777,
+            444.4850644408725
+          ],
+          [
+            201.5586522743106,
+            433.5682714441791
+          ],
+          [
+            200.92549847241025,
+            426.6537947501056
+          ],
+          [
+            201.49047420435818,
+            421.3402498476207
+          ],
+          [
+            203.38587673590519,
+            415.1030194363557
+          ],
+          [
+            207.1652997371857,
+            408.86417407076806
+          ],
+          [
+            211.73476823751116,
+            404.1023756908253
+          ],
+          [
+            218.78415539173875,
+            397.7913398933597
+          ],
+          [
+            223.58271432318725,
+            393.0639150412753
+          ],
+          [
+            225.9709603175288,
+            389.9193029301241
+          ],
+          [
+            227.327490905358,
+            387.7663327185437
+          ],
+          [
+            229.06797803734662,
+            384.58524078922346
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335713,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            455.5872343458468,
+            215.31930439546704
+          ],
+          [
+            466.42488876736024,
+            228.81953059276566
+          ],
+          [
+            463.45502949651564,
+            240.64469866035506
+          ],
+          [
+            449.2466533171246,
+            263.3011481896974
+          ],
+          [
+            409.72442375472747,
+            243.04509028187022
+          ],
+          [
+            416.84194857638795,
+            229.0587645205669
+          ],
+          [
+            427.11812576674856,
+            215.3208358157426
+          ],
+          [
+            446.86442199908197,
+            213.4592336327769
+          ],
+          [
+            455.5872343458468,
+            215.31930439546704
+          ],
+          [
+            462.5661229356774,
+            209.10746809188277
+          ],
+          [
+            467.2782998974435,
+            203.6817478039302
+          ],
+          [
+            471.8562983330921,
+            195.18735989462584
+          ],
+          [
+            494.11385071696714,
+            153.58722238242626
+          ],
+          [
+            498.97384920774493,
+            144.50721801631153
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335714,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            483.3130165983457,
+            338.0559235862456
+          ],
+          [
+            500,
+            345.91263979675153
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335715,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            459.5021877355757,
+            313.4704155018553
+          ],
+          [
+            478.6541722365655,
+            278.9875799859874
+          ],
+          [
+            493.3799018437858,
+            248.5474036685191
+          ],
+          [
+            500,
+            236.8129823021893
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335716,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            500,
+            288.9352260290361
+          ],
+          [
+            478.6541722365655,
+            278.9875799859874
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335719,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            231.80528887896799,
+            186.80738631030545
+          ],
+          [
+            289.8887118208222,
+            200.9214416197501
+          ],
+          [
+            292.9714636238059,
+            200.40526498761028
+          ],
+          [
+            295.65219624113524,
+            198.5579757108353
+          ],
+          [
+            296.86034344369546,
+            196.17166249919683
+          ],
+          [
+            299.0367701428477,
+            189.53709882404655
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335720,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            233.54508840152994,
+            155.95894354116172
+          ],
+          [
+            300.8785483793472,
+            168.13681816356257
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335721,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            396.4701153921196,
+            107.00118585722521
+          ],
+          [
+            404.1706415064982,
+            70.13518939027563
+          ],
+          [
+            412.8430693654809,
+            20.315370463300496
+          ],
+          [
+            413.96355882677017,
+            11.537872597109526
+          ],
+          [
+            414.70072543778224,
+            3.6666709603741765
+          ],
+          [
+            414.8812699760566,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335722,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            414.70072543778224,
+            3.6666709603741765
+          ],
+          [
+            442.33383782667806,
+            5.300213533919305
+          ],
+          [
+            451.0164213735261,
+            5.210749929770827
+          ],
+          [
+            459.5847107646987,
+            4.057432170957327
+          ],
+          [
+            470.8210375451017,
+            1.5883587407879531
+          ],
+          [
+            477.11800365895033,
+            0.15784904174506664
+          ],
+          [
+            478.44107161840475,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335725,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            313.38675640005386,
+            88.97435484360904
+          ],
+          [
+            318.65029143478023,
+            63.05014882283285
+          ],
+          [
+            321.6101176140364,
+            59.21061008842662
+          ],
+          [
+            325.90959860378643,
+            56.57397291623056
+          ],
+          [
+            330.58916100580245,
+            55.66706421691924
+          ],
+          [
+            404.1706415064982,
+            70.13518939027563
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953335726,
+      "highwayClass": "service",
+      "name": null,
+      "widthM": 4,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            302.7387033198029,
+            87.41465195920318
+          ],
+          [
+            313.169754855684,
+            36.828404711093754
+          ],
+          [
+            317.5659375714604,
+            12.91564436769113
+          ],
+          [
+            319.5750813550994,
+            1.7763568394002505e-15
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953418837,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            378.48094647732796,
+            347.167244550772
+          ],
+          [
+            385.7420902134618,
+            334.3778406283818
+          ],
+          [
+            389.0940766163403,
+            331.85826990334317
+          ],
+          [
+            391.10030964028556,
+            331.336678176187
+          ],
+          [
+            393.64082222111756,
+            331.61521858302876
+          ],
+          [
+            414.0445698835538,
+            341.8295690496452
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953418838,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            407.7749350803206,
+            391.5284930402413
+          ],
+          [
+            420.339071155875,
+            368.80847924621776
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953418839,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            468.6581100076437,
+            408.1256228182465
+          ],
+          [
+            500,
+            421.7617233326137
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953418840,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            470.43348820199026,
+            399.9494924559258
+          ],
+          [
+            484.31906105024973,
+            378.0777876051143
+          ],
+          [
+            487.40516853006557,
+            374.90339041128755
+          ],
+          [
+            490.34773568611126,
+            374.51937413727865
+          ],
+          [
+            494.7602578923688,
+            375.2059819684364
+          ],
+          [
+            500,
+            377.7425309473559
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953418843,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            500,
+            358.72041754567283
+          ],
+          [
+            493.38138880277984,
+            355.9161365600303
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 953422906,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            383.273312541889,
+            457.11848917230964
+          ],
+          [
+            380.7369670480839,
+            452.0219986899756
+          ],
+          [
+            380.22196949931094,
+            449.3612294215709
+          ],
+          [
+            380.23528169246856,
+            446.7031059660949
+          ],
+          [
+            381.5883131347364,
+            443.2542348727584
+          ],
+          [
+            394.39287337235874,
+            422.3075763802044
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 972542079,
+      "highwayClass": "unclassified",
+      "name": null,
+      "widthM": 5.5,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            64.01591700245626,
+            29.440687695052475
+          ],
+          [
+            58.841641833190806,
+            55.35417644819245
+          ],
+          [
+            57.11801702249795,
+            69.04627005010843
+          ],
+          [
+            55.59169503708836,
+            81.16659230226651
+          ],
+          [
+            59.6973201596993,
+            91.31054522888735
+          ],
+          [
+            63.82580895349383,
+            96.91353197861463
+          ],
+          [
+            166.08897300902754,
+            126.55722429649904
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 972542080,
+      "highwayClass": "unclassified",
+      "name": null,
+      "widthM": 5.5,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            57.11801702249795,
+            69.04627005010843
+          ],
+          [
+            41.09130177140469,
+            72.620595802553
+          ],
+          [
+            5.618651099561248,
+            63.9689388377592
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 1046065366,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            153.07184634311125,
+            362.3177345953882
+          ],
+          [
+            132.7471694003907,
+            344.33922688663006
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 1148003017,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            247.7118089281721,
+            76.11815938586369
+          ],
+          [
+            243.65452278463636,
+            90.07545443158597
+          ]
+        ]
+      ]
+    },
+    {
+      "osmWayId": 1190544534,
+      "highwayClass": "residential",
+      "name": null,
+      "widthM": 6,
+      "widthSource": "estimated_by_class",
+      "bridge": false,
+      "runs": [
+        [
+          [
+            138.63186949351802,
+            343.6599605353549
+          ],
+          [
+            111.48640258109663,
+            318.25956754013896
+          ]
+        ]
+      ]
+    }
+  ],
+  "ownedBuildingsCount": 207,
+  "straddlingNeighborBuildings": [
+    {
+      "osmWayId": 628984488,
+      "name": null,
+      "ownerChunkId": "0_-1",
+      "centroidLocalXZ": [
+        460.84,
+        -26.98
+      ]
+    }
+  ],
+  "landmarksInChunk": [
+    {
+      "id": "bada_chauraha",
+      "name": "Bada Chauraha",
+      "zone": "C1 Central",
+      "status": "verified_osm",
+      "osmType": "node",
+      "osmId": 7944298553,
+      "lat": 26.4726897,
+      "lon": 80.3523972,
+      "utmEastingM": 435450.16,
+      "utmNorthingM": 2928195.57,
+      "localX": 0,
+      "localZ": 0,
+      "chunkId": "0_0",
+      "metroType": "underground",
+      "elevatedViaduct": false,
+      "hasDetailedModel": false
+    },
+    {
+      "id": "christ_church",
+      "name": "Christ Church",
+      "zone": "C1 Central",
+      "status": "verified_osm",
+      "osmType": "way",
+      "osmId": 836429244,
+      "lat": 26.4714614,
+      "lon": 80.3534772,
+      "utmEastingM": 435557.13,
+      "utmNorthingM": 2928058.99,
+      "localX": 106.97,
+      "localZ": 136.58,
+      "chunkId": "0_0",
+      "metroType": null,
+      "elevatedViaduct": null,
+      "hasDetailedModel": true
+    }
+  ],
+  "seamEdgeVerticesCount": 27,
+  "seamHash": "740f8faa176b04ac"
+}
