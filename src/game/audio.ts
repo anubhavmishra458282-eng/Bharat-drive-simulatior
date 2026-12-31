@@ -25,6 +25,11 @@ export class VehicleAudio {
   private hornStartMs = 0;
   private hornStopTimer: number | null = null;
   private hornActive = false;
+  private hooterActive = false;
+  private hooterOsc1: OscillatorNode | null = null;
+  private hooterOsc2: OscillatorNode | null = null;
+  private hooterLfo: OscillatorNode | null = null;
+  private hooterGain: GainNode | null = null;
   private muted = false;
   private volume = 0.85;
   private started = false;
@@ -161,6 +166,40 @@ export class VehicleAudio {
       this.hornGain.connect(this.hornBusGain);
       this.hornOsc1.start();
       this.hornOsc2.start();
+
+      // Authentic hold-to-sound Indian convoy VIP hooter (fast-sweep dual harmonic siren)
+      this.hooterOsc1 = this.ctx.createOscillator();
+      this.hooterOsc2 = this.ctx.createOscillator();
+      this.hooterOsc1.type = 'sawtooth';
+      this.hooterOsc2.type = 'square';
+      this.hooterOsc1.frequency.value = 920;
+      this.hooterOsc2.frequency.value = 926;
+
+      this.hooterLfo = this.ctx.createOscillator();
+      this.hooterLfo.type = 'triangle';
+      this.hooterLfo.frequency.value = 2.6;
+      const lfoDepth1 = this.ctx.createGain();
+      lfoDepth1.gain.value = 390;
+      const lfoDepth2 = this.ctx.createGain();
+      lfoDepth2.gain.value = 394;
+      this.hooterLfo.connect(lfoDepth1);
+      this.hooterLfo.connect(lfoDepth2);
+      lfoDepth1.connect(this.hooterOsc1.frequency);
+      lfoDepth2.connect(this.hooterOsc2.frequency);
+
+      const hooterFilter = this.ctx.createBiquadFilter();
+      hooterFilter.type = 'bandpass';
+      hooterFilter.frequency.value = 1480;
+      hooterFilter.Q.value = 1.45;
+      this.hooterGain = this.ctx.createGain();
+      this.hooterGain.gain.value = 0;
+      this.hooterOsc1.connect(hooterFilter);
+      this.hooterOsc2.connect(hooterFilter);
+      hooterFilter.connect(this.hooterGain);
+      this.hooterGain.connect(this.hornBusGain);
+      this.hooterOsc1.start();
+      this.hooterOsc2.start();
+      this.hooterLfo.start();
 
       this.started = true;
       void this.loadHornSample();
@@ -382,6 +421,30 @@ export class VehicleAudio {
     }
   }
 
+  public setHooter(active: boolean): void {
+    if (!this.started) {
+      if (active) this.unlock();
+      if (!this.started) return;
+    }
+    if (!this.ctx || !this.hornBusGain || !this.hooterGain) return;
+    if (active && this.ctx.state === 'suspended') {
+      void this.ctx.resume();
+    }
+    if (active === this.hooterActive) return;
+    this.hooterActive = active;
+
+    const now = this.ctx.currentTime;
+    this.hornBusGain.gain.setTargetAtTime(this.getTargetHornBus(), now, 0.01);
+    if (active) {
+      if (this.hooterLfo) this.hooterLfo.frequency.setValueAtTime(2.65, now);
+      this.hooterGain.gain.cancelScheduledValues(now);
+      this.hooterGain.gain.setTargetAtTime(0.46, now, 0.018);
+    } else {
+      this.hooterGain.gain.cancelScheduledValues(now);
+      this.hooterGain.gain.setTargetAtTime(0.0001, now, 0.025);
+    }
+  }
+
   public playGearShift(): void {
     const tMs = performance.now();
     if (tMs - this.lastShiftMs < 90) return;
@@ -471,6 +534,7 @@ export class VehicleAudio {
   public dispose(): void {
     this.disposed = true;
     this.hornActive = false;
+    this.hooterActive = false;
     if (this.hornStopTimer !== null) {
       window.clearTimeout(this.hornStopTimer);
       this.hornStopTimer = null;

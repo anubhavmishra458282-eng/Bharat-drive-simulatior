@@ -11,6 +11,7 @@ export interface ScorpioGlbLightsState {
   wipersActive: boolean;
   wiperPhase: number;
   weather: WeatherMode;
+  hooterActive?: boolean;
 }
 
 export interface ScorpioGlbLightsRig {
@@ -378,6 +379,92 @@ export function attachScorpioGlbLights(
 
   groundFxGroup.add(lowBeamMesh, highBeamMesh);
 
+  // Twin Red / Blue VIP LED strobe pods mounted cleanly behind/inside the Scorpio Classic front grill
+  const blueGlowTex = createRadialGlowTexture(
+    'rgba(220,240,255,1)',
+    'rgba(30,130,255,0.92)'
+  );
+  disposables.push(blueGlowTex);
+
+  const modelBox = new THREE.Box3().setFromObject(model);
+  const frontLocal = rigBodyGroup.worldToLocal(
+    new THREE.Vector3(
+      (modelBox.min.x + modelBox.max.x) * 0.5,
+      modelBox.min.y + 0.86,
+      modelBox.min.z
+    )
+  );
+  // Keep strobe pods flush against the Scorpio nose (around z ~ -2.18)
+  const grillZ = Math.max(-2.45, Math.min(-1.95, frontLocal.z + 0.08));
+  const grillY = 0.89;
+  const podGeo = new THREE.BoxGeometry(0.18, 0.055, 0.045);
+  const vipRedMat = new THREE.MeshStandardMaterial({
+    color: 0xff2222,
+    emissive: new THREE.Color(0xff1414),
+    emissiveIntensity: 0,
+    roughness: 0.2,
+    metalness: 0.1,
+  });
+  const vipBlueMat = new THREE.MeshStandardMaterial({
+    color: 0x1e80ff,
+    emissive: new THREE.Color(0x1478ff),
+    emissiveIntensity: 0,
+    roughness: 0.2,
+    metalness: 0.1,
+  });
+  disposables.push(podGeo, vipRedMat, vipBlueMat);
+
+  const vipRedPod = new THREE.Mesh(podGeo, vipRedMat);
+  vipRedPod.position.set(-0.26, grillY, grillZ);
+  const vipBluePod = new THREE.Mesh(podGeo, vipBlueMat);
+  vipBluePod.position.set(0.26, grillY, grillZ);
+
+  const vipRedFlare = makeSprite(redGlowTex, 1.05, new THREE.Vector3(-0.26, grillY, grillZ - 0.12));
+  const vipBlueFlare = makeSprite(blueGlowTex, 1.05, new THREE.Vector3(0.26, grillY, grillZ - 0.12));
+
+  const vipRedLight = new THREE.PointLight(0xff1a1a, 0, 14, 1.6);
+  vipRedLight.position.set(-0.36, grillY, grillZ - 0.35);
+  const vipBlueLight = new THREE.PointLight(0x1a78ff, 0, 14, 1.6);
+  vipBlueLight.position.set(0.36, grillY, grillZ - 0.35);
+
+  fxGroup.add(vipRedPod, vipBluePod, vipRedFlare, vipBlueFlare, vipRedLight, vipBlueLight);
+
+  // Subtle alternating red/blue road wash directly ahead of the Scorpio bumper
+  const vipGroundGeo = new THREE.PlaneGeometry(4.4, 5.8);
+  const vipRedGroundMat = new THREE.MeshBasicMaterial({
+    map: redGlowTex,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    opacity: 0,
+    polygonOffset: true,
+    polygonOffsetFactor: -3,
+    polygonOffsetUnits: -3,
+  });
+  const vipBlueGroundMat = new THREE.MeshBasicMaterial({
+    map: blueGlowTex,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    opacity: 0,
+    polygonOffset: true,
+    polygonOffsetFactor: -3,
+    polygonOffsetUnits: -3,
+  });
+  disposables.push(vipGroundGeo, vipRedGroundMat, vipBlueGroundMat);
+
+  const vipRedGround = new THREE.Mesh(vipGroundGeo, vipRedGroundMat);
+  vipRedGround.rotation.x = -Math.PI / 2;
+  vipRedGround.position.set(-1.35, 0.04, -5.0);
+  vipRedGround.renderOrder = 5;
+
+  const vipBlueGround = new THREE.Mesh(vipGroundGeo, vipBlueGroundMat);
+  vipBlueGround.rotation.x = -Math.PI / 2;
+  vipBlueGround.position.set(1.35, 0.04, -5.0);
+  vipBlueGround.renderOrder = 5;
+
+  groundFxGroup.add(vipRedGround, vipBlueGround);
+
   // Build real pivoting groups for Front Wipers & Rear Tailgate Wiper
   const frontWiperPivots: Array<{ group: THREE.Group; baseAngle: number; sweepDir: number }> = [];
   for (const fw of frontWipers) {
@@ -501,6 +588,36 @@ export function attachScorpioGlbLights(
     }
     if (rearWiperPivotGroup) {
       rearWiperPivotGroup.rotation.z = sweep01 * 1.45;
+    }
+
+    // VIP Hooter alternating double-flash Red (left grill) & Blue (right grill) LED strobes
+    const vipOn = Boolean(s.hooterActive);
+    vipRedPod.visible = vipOn;
+    vipBluePod.visible = vipOn;
+    vipRedGround.visible = vipOn;
+    vipBlueGround.visible = vipOn;
+    if (vipOn) {
+      // Authentic rapid LED convoy double-flash cycle (~0.56s loop)
+      const phase = (performance.now() * 0.001) % 0.56;
+      const redFlash = (phase >= 0.0 && phase < 0.065) || (phase >= 0.11 && phase < 0.175);
+      const blueFlash = (phase >= 0.28 && phase < 0.345) || (phase >= 0.39 && phase < 0.455);
+      vipRedMat.emissiveIntensity = redFlash ? 9.0 : 0.3;
+      vipBlueMat.emissiveIntensity = blueFlash ? 9.0 : 0.3;
+      (vipRedFlare.material as THREE.SpriteMaterial).opacity = redFlash ? 0.98 : 0;
+      (vipBlueFlare.material as THREE.SpriteMaterial).opacity = blueFlash ? 0.98 : 0;
+      vipRedLight.intensity = redFlash ? 22 : 0;
+      vipBlueLight.intensity = blueFlash ? 22 : 0;
+      vipRedGroundMat.opacity = redFlash ? 0.42 : 0;
+      vipBlueGroundMat.opacity = blueFlash ? 0.42 : 0;
+    } else {
+      vipRedMat.emissiveIntensity = 0;
+      vipBlueMat.emissiveIntensity = 0;
+      (vipRedFlare.material as THREE.SpriteMaterial).opacity = 0;
+      (vipBlueFlare.material as THREE.SpriteMaterial).opacity = 0;
+      vipRedLight.intensity = 0;
+      vipBlueLight.intensity = 0;
+      vipRedGroundMat.opacity = 0;
+      vipBlueGroundMat.opacity = 0;
     }
   };
 

@@ -7,6 +7,7 @@ import {
   Lightbulb,
   Megaphone,
   Power,
+  Siren,
 } from 'lucide-react';
 
 export type HeadlightMode = 0 | 1 | 2; // 0 = OFF, 1 = LOW, 2 = HIGH
@@ -30,6 +31,8 @@ export interface CarControlDockProps {
   onToggleHandbrake: () => void;
   onToggleEngine: () => void;
   onHornChange: (active: boolean) => void;
+  hooterActive?: boolean;
+  onHooterChange?: (active: boolean) => void;
   onShiftGear: (delta: number) => void;
   bottomOffsetClass?: string;
 }
@@ -56,6 +59,8 @@ export const CarControlDock: React.FC<CarControlDockProps> = ({
   onToggleHandbrake,
   onToggleEngine,
   onHornChange,
+  hooterActive = false,
+  onHooterChange,
   onShiftGear,
   bottomOffsetClass = 'bottom-3',
 }) => {
@@ -242,6 +247,27 @@ export const CarControlDock: React.FC<CarControlDockProps> = ({
         className={`${btnBase} bg-white/8 border-white/10 text-amber-300 hover:bg-amber-400/20 active:bg-amber-400 active:text-slate-950`}
       >
         <Megaphone className="w-3.5 h-3.5" />
+      </button>
+
+      {/* VIP Hooter Hold [G] */}
+      <button
+        type="button"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          onHooterChange?.(true);
+        }}
+        onPointerUp={() => onHooterChange?.(false)}
+        onPointerLeave={() => onHooterChange?.(false)}
+        onPointerCancel={() => onHooterChange?.(false)}
+        title="VIP Hooter (Hold) [G]"
+        aria-label="VIP Hooter"
+        className={`${btnBase} ${
+          hooterActive
+            ? 'bg-gradient-to-r from-red-500 to-blue-500 border-white/80 text-white animate-pulse shadow-[0_0_14px_rgba(239,68,68,0.85),0_0_18px_rgba(59,130,246,0.85)]'
+            : 'bg-white/8 border-red-400/25 text-red-300 hover:bg-gradient-to-r hover:from-red-500/25 hover:to-blue-500/25 hover:text-white'
+        }`}
+      >
+        <Siren className="w-3.5 h-3.5" />
       </button>
 
       <div className="w-px h-5 bg-white/14 mx-0.5" />

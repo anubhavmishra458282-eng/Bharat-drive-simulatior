@@ -118,6 +118,7 @@ const INITIAL_HUD: Kanpur3DHudState = {
   hazard: false,
   blinkOn: false,
   wipersOn: false,
+  hooterActive: false,
   stalled: false,
   engineOn: true,
   x: 0,
@@ -958,8 +959,21 @@ export function RealKanpur3DDrive({
         onToggleHandbrake={() => engineRef.current?.toggleHandbrake()}
         onToggleEngine={() => engineRef.current?.toggleEngine()}
         onHornChange={(active) => engineRef.current?.setHorn(active)}
+        hooterActive={hud.hooterActive}
+        onHooterChange={(active) => engineRef.current?.setHooter(active)}
         onShiftGear={(delta) => engineRef.current?.shiftGear(delta)}
       />
+
+      {/* Subtle VIP Red/Blue Top-Windshield Glow (Cockpit Mode Only) */}
+      {hud.hooterActive && hud.cameraMode === 'cockpit' && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-x-0 top-0 h-44 pointer-events-none z-10 overflow-hidden"
+        >
+          <div className="absolute -top-12 -left-16 w-1/2 h-48 rounded-full bg-red-500/28 blur-3xl animate-pulse" />
+          <div className="absolute -top-12 -right-16 w-1/2 h-48 rounded-full bg-blue-500/28 blur-3xl animate-pulse [animation-delay:280ms]" />
+        </div>
+      )}
 
       {/* Android / Touchscreen Controls */}
       {save.showTouchControls && (

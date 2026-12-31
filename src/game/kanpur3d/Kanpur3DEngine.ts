@@ -173,6 +173,7 @@ export interface Kanpur3DHudState {
   hazard: boolean;
   blinkOn: boolean;
   wipersOn: boolean;
+  hooterActive: boolean;
   stalled: boolean;
   engineOn: boolean;
   x: number;
@@ -199,6 +200,7 @@ export interface Kanpur3DTouchInput {
   steerRight: boolean;
   handbrake: boolean;
   horn: boolean;
+  hooter: boolean;
 }
 
 interface LoadedChunk {
@@ -634,6 +636,8 @@ export class Kanpur3DEngine {
   private blinkTimer = 0;
   private blinkOn = false;
   private manualWipers = false;
+  private hooterActive = false;
+  private uiHooterHeld = false;
   private wheelSpin = 0;
   private bodyPitch = 0;
   private bodyRoll = 0;
@@ -676,6 +680,7 @@ export class Kanpur3DEngine {
     steerRight: false,
     handbrake: false,
     horn: false,
+    hooter: false,
   };
 
   // Missions
@@ -2316,6 +2321,17 @@ export class Kanpur3DEngine {
     this.audio.setHorn(active);
   }
 
+  public setHooter(active: boolean): void {
+    this.audio.unlock();
+    this.uiHooterHeld = active;
+    const hooterNow = this.uiHooterHeld || this.touch.hooter || this.keys.has('KeyG');
+    if (hooterNow !== this.hooterActive) {
+      this.hooterActive = hooterNow;
+      this.audio.setHooter(hooterNow);
+      this.emitHud();
+    }
+  }
+
   private bindEvents(): void {
     const sig = { signal: this.abortCtrl.signal };
 
@@ -2344,6 +2360,11 @@ export class Kanpur3DEngine {
           else if (code === 'KeyR' && this.stalled) this.restartEngine();
         }
         if (code === 'KeyF') this.audio.setHorn(true);
+        if (code === 'KeyG' && !this.hooterActive) {
+          this.hooterActive = true;
+          this.audio.setHooter(true);
+          this.emitHud();
+        }
       },
       sig
     );
@@ -2353,6 +2374,14 @@ export class Kanpur3DEngine {
       (e) => {
         this.keys.delete(e.code);
         if (e.code === 'KeyF') this.audio.setHorn(false);
+        if (e.code === 'KeyG') {
+          const hooterNow = this.uiHooterHeld || this.touch.hooter;
+          if (this.hooterActive !== hooterNow) {
+            this.hooterActive = hooterNow;
+            this.audio.setHooter(hooterNow);
+            this.emitHud();
+          }
+        }
       },
       sig
     );
@@ -2360,11 +2389,20 @@ export class Kanpur3DEngine {
     const clearInputs = () => {
       this.keys.clear();
       this.audio.setHorn(false);
+      this.uiHooterHeld = false;
       this.touch.throttle = 0;
       this.touch.brake = 0;
       this.touch.steerLeft = false;
       this.touch.steerRight = false;
       this.touch.horn = false;
+      this.touch.hooter = false;
+      if (this.hooterActive) {
+        this.hooterActive = false;
+        this.audio.setHooter(false);
+        this.emitHud();
+      } else {
+        this.audio.setHooter(false);
+      }
     };
     window.addEventListener('blur', clearInputs, sig);
     document.addEventListener(
@@ -2530,6 +2568,13 @@ export class Kanpur3DEngine {
       this.audio.setHorn(true);
     } else if (!this.keys.has('KeyF')) {
       this.audio.setHorn(false);
+    }
+
+    const hooterNow = this.uiHooterHeld || this.touch.hooter || this.keys.has('KeyG');
+    if (hooterNow !== this.hooterActive) {
+      this.hooterActive = hooterNow;
+      this.audio.setHooter(hooterNow);
+      this.emitHud();
     }
 
     // Raw steering target: +1 = right, -1 = left
@@ -3045,6 +3090,7 @@ export class Kanpur3DEngine {
         wipersActive,
         wiperPhase: this.wiperPhase,
         weather: this.weather,
+        hooterActive: this.hooterActive,
       });
     }
 
@@ -3414,6 +3460,7 @@ export class Kanpur3DEngine {
       hazard: this.hazard,
       blinkOn: this.blinkOn,
       wipersOn: this.weather === 'rain' || this.manualWipers || isScorpioCockpitWipersOn(),
+      hooterActive: this.hooterActive,
       stalled: this.stalled,
       engineOn: this.engineOn,
       x: this.x,
