@@ -553,6 +553,17 @@ export class Kanpur3DEngine {
   private texLib: TextureLibrary;
   private pbrLib: KanpurPBRLibrary;
   private gltfLoader = new GLTFLoader();
+  private ccAutoGates: Array<{
+    obj: THREE.Object3D;
+    baseQuat: THREE.Quaternion;
+    openSign: number;
+    openAngle: number;
+  }> = [];
+  private ccGateOpen = false;
+  private readonly _ccGateP0 = new THREE.Vector3();
+  private readonly _ccGateP1 = new THREE.Vector3();
+  private readonly _ccGateUp = new THREE.Vector3(0, 1, 0);
+  private readonly _ccGateQ = new THREE.Quaternion();
   private audio = new VehicleAudio();
   private gamepad = new GamepadPoller();
 
@@ -1463,7 +1474,17 @@ export class Kanpur3DEngine {
         if (this.disposed) return;
         const mapRoot = gltf.scene;
         mapRoot.name = 'kanpur_map_direct_glb';
+        this.ccAutoGates = [];
         mapRoot.traverse((obj: any) => {
+          if (obj?.name === 'CC_Gate_Left' || obj?.name === 'CC_Gate_Right') {
+            obj.userData.isAutoGate = true;
+            this.ccAutoGates.push({
+              obj,
+              baseQuat: obj.quaternion.clone(),
+              openSign: obj.name === 'CC_Gate_Left' ? 1 : -1,
+              openAngle: 0,
+            });
+          }
           if (obj.isMesh) {
             obj.receiveShadow = true;
             obj.castShadow = true;
@@ -1710,6 +1731,107 @@ export class Kanpur3DEngine {
   }
 
   private applyChunkMaterials(root: THREE.Object3D): void {
+    // Upgrade Christ Church College PBR textures (exact OSM chunk 0_0 materials)
+    try {
+      const texLoader = new THREE.TextureLoader();
+      const ccFront = texLoader.load('/assets/landmarks/christ_church_front_clean.png');
+      const ccSide = texLoader.load('/assets/landmarks/christ_church_side.png');
+      const ccEmit = texLoader.load('/assets/landmarks/christ_church_front_emit.png');
+      ccFront.colorSpace = THREE.SRGBColorSpace;
+      ccSide.colorSpace = THREE.SRGBColorSpace;
+      ccEmit.colorSpace = THREE.SRGBColorSpace;
+      root.traverse((obj: any) => {
+        if (!obj.isMesh || !obj.material) return;
+        const mName = String(obj.material.name || '').toLowerCase();
+        if (mName.includes('christ_church_brick') || mName.includes('christ_church_stone')) {
+          obj.material.map = mName.includes('brick') ? ccSide : ccFront;
+          obj.material.emissiveMap = ccEmit;
+          obj.material.emissive = new THREE.Color(0xfff0d4);
+          obj.material.emissiveIntensity = 0.25;
+          obj.material.roughness = 0.78;
+          obj.material.needsUpdate = true;
+          // Move Christ Church College closer to the main road
+          if (!obj.userData.ccShifted) {
+            obj.position.x -= 48;
+            obj.position.z -= 105;
+            obj.userData.ccShifted = true;
+
+            // Add compound boundary wall around the college (once per root)
+            if (!this.scene.getObjectByName('christ_church_boundary_group')) {
+              const box = new THREE.Box3().setFromObject(obj);
+              const size = new THREE.Vector3();
+              const center = new THREE.Vector3();
+              box.getSize(size);
+              box.getCenter(center);
+
+              const pad = 4.5; // compound space around building
+              const wallH = 2.6;
+              const wallT = 0.45;
+              const w = size.x + pad * 2;
+              const d = size.z + pad * 2;
+
+              const wallGroup = new THREE.Group();
+              wallGroup.name = 'christ_church_boundary_group';
+
+              const wallMat = new THREE.MeshStandardMaterial({
+                color: 0x8f4332, // matching red-brick college tone
+                roughness: 0.88,
+                metalness: 0.02,
+              });
+              const pillarMat = new THREE.MeshStandardMaterial({
+                color: 0xe6dcc8, // cream stone cap/pillar
+                roughness: 0.78,
+              });
+
+              const addWall = (px: number, pz: number, sx: number, sz: number) => {
+                const m = new THREE.Mesh(new THREE.BoxGeometry(sx, wallH, sz), wallMat);
+                m.position.set(px, wallH / 2, pz);
+                m.castShadow = true;
+                m.receiveShadow = true;
+                wallGroup.add(m);
+                const cap = new THREE.Mesh(new THREE.BoxGeometry(sx + 0.14, 0.18, sz + 0.14), pillarMat);
+                cap.position.set(px, wallH + 0.09, pz);
+                wallGroup.add(cap);
+              };
+
+              // Back, Left, Right full walls
+              addWall(center.x, center.z + d / 2, w, wallT);
+              addWall(center.x - w / 2, center.z, wallT, d);
+              addWall(center.x + w / 2, center.z, wallT, d);
+
+              // Front wall with open entrance gate gap (10m wide)
+              const gateW = Math.min(10, w * 0.32);
+              const sideLen = (w - gateW) / 2;
+              if (sideLen > 1) {
+                addWall(center.x - w / 2 + sideLen / 2, center.z - d / 2, sideLen, wallT);
+                addWall(center.x + w / 2 - sideLen / 2, center.z - d / 2, sideLen, wallT);
+              }
+
+              // Corner & Gate pillars
+              const pillarCoords = [
+                [center.x - w / 2, center.z - d / 2],
+                [center.x + w / 2, center.z - d / 2],
+                [center.x - w / 2, center.z + d / 2],
+                [center.x + w / 2, center.z + d / 2],
+                [center.x - gateW / 2, center.z - d / 2],
+                [center.x + gateW / 2, center.z - d / 2],
+              ];
+              for (const [px, pz] of pillarCoords) {
+                const pMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9, wallH + 0.7, 0.9), pillarMat);
+                pMesh.position.set(px, (wallH + 0.7) / 2, pz);
+                pMesh.castShadow = true;
+                pMesh.receiveShadow = true;
+                wallGroup.add(pMesh);
+              }
+
+              this.scene.add(wallGroup);
+            }
+          }
+        }
+      });
+    } catch (e) {
+      console.warn('Christ Church texture upgrade skipped:', e);
+    }
     root.traverse((obj) => {
       if (!(obj as THREE.Mesh).isMesh) return;
       const mesh = obj as THREE.Mesh;
@@ -1778,21 +1900,48 @@ export class Kanpur3DEngine {
       if (prev) this.scene.remove(prev);
       const mapRoot = gltf.scene;
       mapRoot.name = 'kanpur_map_direct_glb';
+      mapRoot.position.y = 0.04;
+      mapRoot.position.y = 0.0;
       mapRoot.traverse((obj: any) => {
-        if (obj.isMesh) {
-          obj.receiveShadow = true;
-          obj.castShadow = true;
+        if (obj.name === 'Cube' || obj.name === 'GROUND_Kanpur_Base' || obj.name === 'ROAD_Kanpur_OSM_Network' || obj.name === 'Ways' || obj.name === 'Kanpur_Road_Markings' || obj.name === 'Kanpur_Road_Curbs' || obj.name === 'Kanpur_Road_Dividers' || obj.name === 'EXPORT_GOOGLE_SAT_WM') {
+          obj.visible = false;
+          return;
+        }
+        if (!obj.isMesh) return;
+        obj.receiveShadow = true;
+        obj.castShadow = obj.name === 'Areas' || obj.name === 'Kanpur_Road_Dividers';
+
+        if (obj.name === 'EXPORT_GOOGLE_SAT_WM') {
+          obj.position.y = -0.03;
+          if (obj.material) {
+            obj.material.polygonOffset = true;
+            obj.material.polygonOffsetFactor = 2;
+            obj.material.polygonOffsetUnits = 2;
+          }
+        } else if (obj.name === 'Ways') {
+          obj.position.y = 0.01;
+          if (obj.material) {
+            obj.material.polygonOffset = true;
+            obj.material.polygonOffsetFactor = -1;
+            obj.material.polygonOffsetUnits = -1;
+          }
+        } else if (obj.name === 'Kanpur_Road_Markings') {
+          obj.position.y = 0.035;
+          if (obj.material) {
+            obj.material.polygonOffset = true;
+            obj.material.polygonOffsetFactor = -3;
+            obj.material.polygonOffsetUnits = -3;
+          }
+        } else if (obj.name === 'Kanpur_Road_Curbs' || obj.name === 'Kanpur_Road_Dividers') {
+          obj.position.y = 0.015;
+        } else if (obj.name === 'Areas') {
+          obj.position.y = 0.0;
         }
       });
       this.scene.add(mapRoot);
       this.colliders = [];
       this.handbrake = false;
-      this.loading = false;
-      this.loadingProgress = 100;
-      this.loadingLabel = 'Ready (kanpur_map.glb)';
-      this.emitHud();
-      console.log('✅ Loaded /kanpur_map.glb directly in loadCityFoundation!');
-      return;
+      console.log('✅ Added /kanpur_map.glb — continuing normal engine init!');
     } catch (e) {
       console.error('⚠️ Failed to load /kanpur_map.glb, falling back to city chunks:', e);
     }
@@ -2539,6 +2688,26 @@ export class Kanpur3DEngine {
     }
   }
 
+  private updateCcAutoGates(dt: number): void {
+    if (this.ccAutoGates.length === 0) return;
+    const g0 = this.ccAutoGates[0];
+    const g1 = this.ccAutoGates[1] ?? g0;
+    g0.obj.getWorldPosition(this._ccGateP0);
+    g1.obj.getWorldPosition(this._ccGateP1);
+    const gx = (this._ccGateP0.x + this._ccGateP1.x) * 0.5;
+    const gz = (this._ccGateP0.z + this._ccGateP1.z) * 0.5;
+    const dist = Math.hypot(this.x - gx, this.z - gz);
+    if (dist < 16) this.ccGateOpen = true;
+    else if (dist > 20) this.ccGateOpen = false;
+    const target = this.ccGateOpen ? (Math.PI * 92) / 180 : 0;
+    const step = Math.min(1, dt * 3.5);
+    for (const g of this.ccAutoGates) {
+      g.openAngle += (target - g.openAngle) * step;
+      this._ccGateQ.setFromAxisAngle(this._ccGateUp, g.openAngle * g.openSign);
+      g.obj.quaternion.copy(g.baseQuat).multiply(this._ccGateQ);
+    }
+  }
+
   private tick(nowMs: number): void {
     if (this.disposed) return;
 
@@ -2556,6 +2725,7 @@ export class Kanpur3DEngine {
         this.updateSimulation(dt);
       }
       this.updateVisuals(dt);
+      this.updateCcAutoGates(dt);
       this.updateCamera(dt);
 
       // Keep sun shadow frustum centered on player Vehicle
@@ -3158,6 +3328,7 @@ export class Kanpur3DEngine {
     if (this.cameraMode === 'cockpit') {
       const lm = this.getNearestLandmark();
       const headingDeg = ((-this.yaw * 180) / Math.PI) % 360;
+      (window as any).__KANPUR_VEHICLE_STATE__ = { x: this.x, y: -this.z, headingRad: -this.yaw };
       pushScorpioCockpitTelemetry({
         speedKmh,
         rpm: this.rpm,

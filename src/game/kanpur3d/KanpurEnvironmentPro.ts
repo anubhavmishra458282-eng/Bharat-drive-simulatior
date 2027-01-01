@@ -401,6 +401,7 @@ export function enhanceKanpurEnvironment(
 
       // Untextured city buildings (Material.002) -> full PBR facade + emissive lit windows
       if (name === 'material.002' || (!m.map && obj.name === 'Areas')) {
+        mesh.visible = false;
         ensureBoxUVs(mesh.geometry, 18);
         return new THREE.MeshStandardMaterial({
           name: 'Kanpur_Building_PBR_Pro',

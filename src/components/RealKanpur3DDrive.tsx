@@ -1,3 +1,4 @@
+import { KanpurMapModal } from "./KanpurMapModal";
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
@@ -767,45 +768,6 @@ export function RealKanpur3DDrive({
           </div>
         )}
 
-        {/* Live OSM Minimap */}
-        {minimapPaths && minimap && (
-          <div className="hidden sm:block rounded-xl bg-[#0c1118]/92 border border-white/14 p-1.5 overflow-hidden">
-            <svg width={minimapPaths.w} height={minimapPaths.h} className="block rounded-lg bg-[#121923]">
-              {minimapPaths.paths.map((p) => (
-                <path
-                  key={p.id}
-                  d={p.d}
-                  fill="none"
-                  stroke={p.isMain ? '#94a3b8' : p.isTert ? '#64748b' : '#334155'}
-                  strokeWidth={p.strokeW}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              ))}
-              {minimap.landmarks.map((lm) => {
-                const [lx, ly] = minimapPaths.toSvg(lm.x, lm.z);
-                return (
-                  <g
-                    key={lm.id}
-                    className="cursor-pointer"
-                    onClick={() => engineRef.current?.teleportToLandmark(lm.id)}
-                  >
-                    <circle cx={lx} cy={ly} r={3.5} fill={lm.color} stroke="#0c1118" strokeWidth={1} />
-                  </g>
-                );
-              })}
-              {playerSvg && (
-                <g transform={`translate(${playerSvg[0]},${playerSvg[1]}) rotate(${headingDeg})`}>
-                  <polygon points="0,-5.5 4,4.5 0,2.5 -4,4.5" fill="#f59e0b" stroke="#0c1118" strokeWidth={0.8} />
-                </g>
-              )}
-            </svg>
-            <div className="flex items-center justify-between text-[9px] text-slate-400 px-0.5 pt-1">
-              <span>OSM Kanpur</span>
-              <span>Chunks {hud.loadedChunks}/{hud.totalChunks}</span>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Photorealistic Kanpur Drive Cockpit Dashboard Overlay */}
@@ -1084,6 +1046,7 @@ export function RealKanpur3DDrive({
           </div>
         </>
       )}
+          <KanpurMapModal />
     </div>
   );
 }
